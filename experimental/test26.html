@@ -22,8 +22,9 @@
         }, 1);
 
         setTimeout(() => {
-            window.stop()
-
+            try{
+                tab.stop();
+            } catch (e){}
             try {
             const sab = new SharedArrayBuffer(4);
             const view = new Int32Array(sab);
