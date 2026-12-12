@@ -1,0 +1,21 @@
+<button onclick="spoof();">
+    CLICK
+</button>
+
+<script>
+function spoof() {
+
+    // Geolocation
+    navigator.geolocation.getCurrentPosition(
+        position => console.log(position),
+        error => console.log(error)
+    );
+
+    // Share
+    navigator.share({
+        title: "Please click BLUE button for share",
+        url: "https://google.com"
+    }).catch(console.error);
+
+}
+</script>
