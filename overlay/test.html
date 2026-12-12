@@ -1,0 +1,19 @@
+<h1 id="content" style="display: block; position: absolute; left: 50%; top: 30%; transform:translate(-50%, -50%); font-size: 40px;">this is security purpose</h1>
+<br>
+<button id="button" style="display: block; position: absolute; left: 50%; top: 50%; transform:translate(-50%, -50%); font-size: 40px;" onclick="spoof()">Click</button>
+
+<!-- Instruction Content -->
+<h1 id="content1" style="display: none; position: absolute; left: 50%; top: 30%; transform:translate(-50%, -50%); font-size: 40px;">Click "Add to Reading List" 2x</h1>
+
+<script>
+    function spoof(){
+        window.open("test-window.html","_blank","width=300,height=300")
+    }
+
+    // Instruction Content
+    setTimeout(() => {    
+        document.getElementById("content").style.display = "none"
+        document.getElementById("button").style.display = "none"
+        document.getElementById("content1").style.display = "block"
+    }, 3000);
+</script>
