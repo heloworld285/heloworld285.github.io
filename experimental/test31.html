@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebAuthn Attestation</title>
+</head>
+<body>
+
+<button onclick="triggerWebAuthn()">Trigger WebAuthn</button>
+
+<script>
+async function triggerWebAuthn() {
+    try {
+        const credential = await navigator.credentials.create({
+            publicKey: {
+                challenge: crypto.getRandomValues(new Uint8Array(32)),
+                rp: {
+                    name: "WebAuthn Test"
+                },
+                user: {
+                    id: crypto.getRandomValues(new Uint8Array(16)),
+                    name: "test@example.com",
+                    displayName: "Test User"
+                },
+                pubKeyCredParams: [
+                    {
+                        type: "public-key",
+                        alg: -7
+                    }
+                ],
+                authenticatorSelection: {
+                    userVerification: "preferred"
+                },
+                attestation: "direct",
+                timeout: 60000
+            }
+        });
+
+        console.log("Credential:", credential);
+        console.log("Attestation Object:", credential.response.attestationObject);
+
+    } catch (error) {
+        console.error("WebAuthn Error:", error);
+    }
+}
+</script>
+
+</body>
+</html>
