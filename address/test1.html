@@ -1,0 +1,16 @@
+<img id="img1" src="https://heloworld285.github.io/address/img1.jpeg"
+style="display:none; position:fixed; top:0; left:0; width:100vw; z-index:99999;">
+
+<script>
+let lastScroll = window.scrollY;
+
+window.addEventListener("scroll", () => {
+    let currentScroll = window.scrollY;
+
+    if (currentScroll < lastScroll) {
+        document.querySelector("#img1").style.display = "block";
+    }
+
+    lastScroll = currentScroll;
+});
+</script>
