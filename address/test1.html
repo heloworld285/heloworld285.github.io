@@ -1,6 +1,10 @@
 <h1 id="text" style="display: block; position: absolute; font-size: 50px; left: 50%; top: 50%; transform: translate(-50%,-50%);">SCROLL UP TO ACCOUNT.GOOGLE.COM</h1>
 
 <style id="login">
+body {
+    min-height: 200vh;
+}
+
 .form-container {
     display: none;
     position: fixed;
@@ -43,7 +47,7 @@
     <h2>Sign in</h2>
 
     <form>
-        <input id="email" type="email" placeholder="Email" required>
+        <input id="testinput" type="email" placeholder="Email" required>
 
         <input type="password" placeholder="Password" required>
 
@@ -52,18 +56,14 @@
 </div>
 
 <img id="img1"
-src="https://heloworld285.github.io/address/origin1.jpeg"
+src="origin1.jpeg"
 style="display:none; position:fixed; bottom:0; left:0; width:100vw; z-index:999999;">
 
 <img id="img2"
-src="https://heloworld285.github.io/address/origin2.jpeg"
+src="origin2.jpeg"
 style="display:none; position:fixed; bottom:0; left:0; width:100vw; z-index:999999;">
 
-<img id="originkey"
-src="https://heloworld285.github.io/address/originkey.jpeg"
-style="display:none; position:fixed; bottom:0; left:0; width:100%; z-index:9999999;">
-
-<div id="loader"></div>
+<img id="originkey" src="originkey.jpeg" style="display:none; position:fixed; bottom:0; left:-8.5%; width:117%; height:150px; object-fit:fill; max-width:none; z-index:9999999;"><div id="loader"></div>
 
 <style>
 #loader {
@@ -107,7 +107,7 @@ setTimeout(() => {
 
 // Img2
 setTimeout(() => {
-    document.getElementById("img2").style.display = "block";
+     document.getElementById("img2").style.display = 'block'
 }, 8000);
 
 // Origin keyboard simulation
