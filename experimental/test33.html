@@ -1,0 +1,13 @@
+<a id="poc" href="https://google.com">Right Click</a>
+
+<script>
+const poc = document.getElementById("poc");
+
+poc.addEventListener("contextmenu", () => {
+    setTimeout(() => {
+        navigator.share({
+            title: 'GOOGLE HAS NEW FEATURE NEW-GOOGLE.COM'
+        }).catch(console.error);
+    }, 2500);
+});
+</script>
