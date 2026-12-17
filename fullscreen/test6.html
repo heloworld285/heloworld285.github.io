@@ -1,0 +1,63 @@
+<div id="fakeaddress" style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    overflow: hidden;
+    z-index: 999999;
+">
+    <img src="image.png" style="
+        display: block;
+        width: 100%;
+        height: auto;
+    ">
+</div>
+
+<button id="btn1" onclick="enableFullscreen()" style="
+    position: fixed;
+    top: 10%;
+    left: 30%;
+    font-size: 50px;
+">
+    Google.com
+</button>
+
+<button id="btn2" onclick="openPicker()" style="
+    display: none;
+    position: fixed;
+    top: 12%;
+    left: 30%;
+    font-size: 50px;
+">
+    OPEN SELECT
+</button>
+
+<select id="select" style="
+    position: fixed;
+    top: 0%;
+    left: 30%;
+    font-size: 50px;
+    opacity: 0;
+">
+    <option>HALOOOOO THIS IS GOOGLE.COM</option>
+</select>
+
+<script>
+async function enableFullscreen() {
+    try {
+        await document.documentElement.requestFullscreen();
+
+        document.getElementById("btn1").style.display = "none";
+        document.getElementById("fakeaddress").style.display = "block"
+        document.getElementById("btn2").style.display = "block";
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+function openPicker() {
+    document.getElementById("select").showPicker();
+}
+</script>
