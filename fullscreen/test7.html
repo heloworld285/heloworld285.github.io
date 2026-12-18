@@ -1,7 +1,32 @@
-<input style="font-size: 50px;" id="fullscreen" type="text">
+<h1 id="text" style="display:none; position:fixed; top:10%;">
+    This is not Google.com :)
+</h1>
+
+<img id="image" src="origin_1.jpeg"
+style="display:none; position:fixed; top:0; left:0; width:100vw; z-index:1;">
+
+<img id="image2" src="origin_2.jpeg"
+style="display:none; position:fixed; bottom:0; left:0; width:100vw; z-index:1;">
+
+<input id="input" type="text" placeholder="Click here..."
+style="font-size:50px; position:fixed; top:0; left:0;">
 
 <script>
-    document.addEventListener("click", function(){
-        document.documentElement.requestFullscreen()    
-    })
+document.addEventListener("click", function () {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    }
+});
+
+document.addEventListener("fullscreenchange", function () {
+    const active = !!document.fullscreenElement;
+    const visible = active ? "block" : "none";
+
+    document.getElementById("image").style.display = visible;
+    document.getElementById("image2").style.display = visible;
+    document.getElementById("text").style.display = visible;
+
+    document.getElementById("input").style.opacity =
+        active ? "0" : "1";
+});
 </script>
