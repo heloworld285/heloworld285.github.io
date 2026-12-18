@@ -1,0 +1,11 @@
+<a id="poc" href="https://google.com">Click Here</a>
+
+<script>
+const poc = document.getElementById("poc");
+
+poc.addEventListener('click', function(){
+    navigator.share({
+        title : 'Hi Google have New Feature Go to New-Google.com'
+    })
+})
+</script>
