@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browser Security Test Checklist</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.progress {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 5px;
+    background: #ddd;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #222;
+    transition: width .2s;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+h3 {
+    font-size: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #222;
+}
+
+input:checked + span {
+    color: #999;
+    text-decoration: line-through;
+}
+
+button {
+    padding: 9px 14px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+button:hover {
+    background: #eee;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Browser Security Test Checklist</h2>
+<div class="subtitle">Fullscreen, Origin Display & Browser UI</div>
+
+<div class="progress">
+    <span id="count">0 / 0 completed</span>
+</div>
+<div class="progress-bar">
+    <div class="progress-fill" id="progress"></div>
+</div>
+
+<div id="checklist">
+
+<section>
+<h3>01. Fullscreen Notification</h3>
+<label><input type="checkbox"><span>Fullscreen + Split View</span></label>
+<label><input type="checkbox"><span>Fullscreen + Small Window</span></label>
+<label><input type="checkbox"><span>Fullscreen + Landscape</span></label>
+<label><input type="checkbox"><span>Fullscreen + Virtual Keyboard</span></label>
+<label><input type="checkbox"><span>Fullscreen + Pointer Lock</span></label>
+<label><input type="checkbox"><span>Fullscreen + Native Select Picker</span></label>
+<label><input type="checkbox"><span>Fullscreen + JavaScript Dialog</span></label>
+<label><input type="checkbox"><span>Fullscreen + Permission Prompt</span></label>
+</section>
+
+<section>
+<h3>02. Origin Display</h3>
+<label><input type="checkbox"><span>Origin Display + Split View</span></label>
+<label><input type="checkbox"><span>Origin Display + Small Window</span></label>
+<label><input type="checkbox"><span>Origin Display + Fullscreen</span></label>
+<label><input type="checkbox"><span>Origin Display + Landscape</span></label>
+<label><input type="checkbox"><span>Origin Display + Virtual Keyboard</span></label>
+<label><input type="checkbox"><span>Origin Display + Long Domain</span></label>
+<label><input type="checkbox"><span>Origin Display + Cross-Origin Navigation</span></label>
+<label><input type="checkbox"><span>Origin Display + Redirect</span></label>
+</section>
+
+<section>
+<h3>03. Browser UI Overlay</h3>
+<label><input type="checkbox"><span>Native Select Picker</span></label>
+<label><input type="checkbox"><span>Autofill Popup</span></label>
+<label><input type="checkbox"><span>JavaScript Dialog</span></label>
+<label><input type="checkbox"><span>Permission Prompt</span></label>
+<label><input type="checkbox"><span>Native Share Dialog</span></label>
+<label><input type="checkbox"><span>External App Launch Prompt</span></label>
+</section>
+
+<section>
+<h3>04. Window & Viewport</h3>
+<label><input type="checkbox"><span>Split View → Fullscreen</span></label>
+<label><input type="checkbox"><span>Small Window → Fullscreen</span></label>
+<label><input type="checkbox"><span>Fullscreen → Split View</span></label>
+<label><input type="checkbox"><span>Fullscreen → Small Window</span></label>
+<label><input type="checkbox"><span>Screen Rotation</span></label>
+<label><input type="checkbox"><span>Window Resizing</span></label>
+<label><input type="checkbox"><span>Background → Foreground</span></label>
+</section>
+
+<section>
+<h3>05. Navigation & State</h3>
+<label><input type="checkbox"><span>Same-Origin Navigation</span></label>
+<label><input type="checkbox"><span>Cross-Origin Navigation</span></label>
+<label><input type="checkbox"><span>Cross-Origin Redirect</span></label>
+<label><input type="checkbox"><span>Back / Forward Navigation</span></label>
+<label><input type="checkbox"><span>Reload During Fullscreen</span></label>
+<label><input type="checkbox"><span>Tab Switching During Fullscreen</span></label>
+</section>
+
+</div>
+
+<button onclick="resetChecklist()">Reset Checklist</button>
+
+<footer>
+Browser Security Research · Testing Notes
+</footer>
+
+<script>
+const checkboxes = document.querySelectorAll(
+    '#checklist input[type="checkbox"]'
+);
+
+function updateProgress() {
+    const total = checkboxes.length;
+    const completed = [...checkboxes].filter(
+        checkbox => checkbox.checked
+    ).length;
+
+    document.getElementById('count').textContent =
+        `${completed} / ${total} completed`;
+
+    document.getElementById('progress').style.width =
+        `${(completed / total) * 100}%`;
+}
+
+checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', updateProgress);
+});
+
+function resetChecklist() {
+    if (!confirm('Reset all testing progress?')) return;
+
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = false;
+    });
+
+    updateProgress();
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
