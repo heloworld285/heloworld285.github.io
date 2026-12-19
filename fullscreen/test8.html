@@ -1,1 +1,17 @@
-<button onclick="(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement)"><input>Fullscreen</button>
+<button id="fullscreenBtn">Enter Fullscreen</button>
+
+<script>
+document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+    const element = document.documentElement;
+
+    if (element.requestFullscreen) {
+        await element.requestFullscreen();
+    } else if (element.webkitRequestFullscreen) {
+        element.webkitRequestFullscreen();
+    } else if (element.webkitEnterFullscreen) {
+        element.webkitEnterFullscreen();
+    } else {
+        alert("Fullscreen API is not supported on this device.");
+    }
+});
+</script>
