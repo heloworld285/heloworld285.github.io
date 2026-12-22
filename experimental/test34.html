@@ -3,7 +3,7 @@
 <script>
 function redirectBlob() {
     const blob = new Blob(
-        ["<h1>Blob Content</h1>"],
+        ['<h1 style="position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%);">This is Blob </h1>'],
         { type: "text/html" }
     );
 
@@ -11,7 +11,8 @@ function redirectBlob() {
 
     window.open(
         blobURL + '#' + '.'.repeat(10) + 'console.firebase.google.com',
-        '_blank'
+        '',
+        'alwaysontop,width=340,height=480'
     );
 }
 </script>
