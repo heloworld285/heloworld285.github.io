@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Touch To Fill Card PoC</title>
+</head>
+<body>
+
+<h3>Payment Information</h3>
+
+<form autocomplete="on">
+
+    <input
+        type="text"
+        name="cardholder"
+        autocomplete="cc-name"
+        placeholder="Name on card"
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="cardnumber"
+        autocomplete="cc-number"
+        inputmode="numeric"
+        placeholder="Card number"
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="expiry"
+        autocomplete="cc-exp"
+        placeholder="MM/YY"
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="exp-month"
+        autocomplete="cc-exp-month"
+        placeholder="Expiration month"
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="exp-year"
+        autocomplete="cc-exp-year"
+        placeholder="Expiration year"
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="security-code"
+        autocomplete="cc-csc"
+        inputmode="numeric"
+        placeholder="Security code"
+    >
+
+</form>
+
+</body>
+</html>
