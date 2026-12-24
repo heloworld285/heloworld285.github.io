@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Touch To Fill Card PoC</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f4f6f9;
+            color: #202124;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding-top: 700px;
+            padding-bottom: 100px;
+        }
+
+        h1 {
+            font-size: 34px;
+            line-height: 1.15;
+            font-weight: 750;
+            letter-spacing: -1.5px;
+            margin: 10px 0 12px;
+        }
+
+        .subtitle {
+            color: #70757a;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin: 0 0 6px;
+        }
+
+        .card .description {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 24px;
+        }
+
+        .field {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid #dadce0;
+            border-radius: 9px;
+            background: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        input:focus {
+            border-color: #4285f4;
+        }
+
+        input::placeholder {
+            color: #a0a4aa;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row .field {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Please Scroll UP</h1>
+
+    <p class="subtitle">
+        Scroll up to continue viewing the page.
+    </p>
+
+    <div class="card">
+
+        <h2>Payment Information</h2>
+        <p class="description">
+            Enter your card details below.
+        </p>
+
+        <form autocomplete="on">
+
+            <div class="field">
+                <label>Name on card</label>
+                <input
+                    type="text"
+                    name="cardholder"
+                    autocomplete="cc-name"
+                    placeholder="Full name"
+                >
+            </div>
+
+            <div class="field">
+                <label>Card number</label>
+                <input
+                    type="text"
+                    name="cardnumber"
+                    autocomplete="cc-number"
+                    inputmode="numeric"
+                    placeholder="Card number"
+                >
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Expiration date</label>
+                    <input
+                        type="text"
+                        name="expiry"
+                        autocomplete="cc-exp"
+                        placeholder="MM/YY"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Security code</label>
+                    <input
+                        type="text"
+                        name="security-code"
+                        autocomplete="cc-csc"
+                        inputmode="numeric"
+                        placeholder="CVV"
+                    >
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Expiration month</label>
+                    <input
+                        type="text"
+                        name="exp-month"
+                        autocomplete="cc-exp-month"
+                        placeholder="MM"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Expiration year</label>
+                    <input
+                        type="text"
+                        name="exp-year"
+                        autocomplete="cc-exp-year"
+                        placeholder="YYYY"
+                    >
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="footer">
+        Touch To Fill Testing Page
+    </div>
+
+</div>
+
+</body>
+</html>
