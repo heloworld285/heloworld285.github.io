@@ -5,7 +5,7 @@
     const w = window.open("about:blank")
 
     w.document.write(`
-    
+
     <a id="alert" href="https://google.com">CLICK</a>
 
     <script>
@@ -13,15 +13,19 @@
 
         setTimeout(() => {
           alert('CLICK "OK" TO GOOGLE.COM')
-        }, 1000);
+        }, 500);
 
-        prompt('PLEASE INPUT YOUR EMAIL TO GOOGLE.COM')
-        prompt('AUTHENTICATION PASSWORD')
-        alert('WELCOME TO GOOGLE.COM')
+
+        setTimeout(() => {
+          prompt('PLEASE INPUT YOUR EMAIL TO GOOGLE.COM')
+          prompt('AUTHENTICATION PASSWORD')
+          alert('WELCOME TO GOOGLE.COM')
+
+        }, 1000);
       })
     </\script>
-        
         
     `)
   }
 </script>
+
