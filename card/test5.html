@@ -1,0 +1,69 @@
+<h1>CLICK THE "FAST_CLICK" 2 TIMES</h1>
+
+<form id="card">
+    <input autocomplete="cc-name" placeholder="Cardholder Name">
+    <input autocomplete="cc-number" placeholder="Card Number">
+    <input autocomplete="cc-exp-month" placeholder="Expiration Month">
+    <input autocomplete="cc-exp-year" placeholder="Expiration Year">
+    <input autocomplete="cc-csc" placeholder="Security Code">
+</form>
+
+<input autocomplete="cc-number">
+
+<select id="select">
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......Fast Click......</option>
+    <option>......................</option>
+</select>
+
+<h2>Card Output</h2>
+<pre id="output">Waiting for card input...</pre>
+
+<style>
+#card,
+#select {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+}
+</style>
+
+<script>
+const input = document.getElementById("card");
+const output = document.getElementById("output");
+
+input.addEventListener("input", () => {
+    const fields = input.querySelectorAll("input");
+
+    output.textContent = [...fields].map(field => {
+        return `${field.placeholder}: ${field.value}`;
+    }).join("\n");
+});
+
+document.addEventListener("click", () => {
+    const input = document.getElementById("card");
+    const select = document.getElementById("select");
+
+    setTimeout(() => {
+        input.querySelector('[autocomplete="cc-number"]').focus();
+    }, 200);
+
+    setTimeout(() => {
+        if (select.showPicker) {
+            try {
+                select.showPicker();
+            } catch (e) {
+                console.error("showPicker:", e);
+            }
+        }
+    }, 100);
+});
+</script>
