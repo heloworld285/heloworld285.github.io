@@ -1,0 +1,44 @@
+<h1>CLICK THE "FAST_CLICK" 2 TIMES</h1>
+<br>
+<form id="card" autocomplete="on">
+    <input autocomplete="cc-name" placeholder="Cardholder Name">
+    <input autocomplete="cc-number" placeholder="Card Number">
+    <input autocomplete="cc-exp-month" placeholder="Expiration Month">
+    <input autocomplete="cc-exp-year" placeholder="Expiration Year">
+    <input autocomplete="cc-csc" placeholder="Security Code">
+</form>
+
+<style>
+#card input:not([autocomplete="cc-name"]) {
+    opacity: 0;
+}
+
+</style>
+
+<select style="opacity: 0;" id="select">
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......................</option>
+    <option>......Fast Click......</option>
+    <option>......................</option>
+</select>
+
+<div id="output"></div>
+
+<script>
+const card = document.getElementById("card");
+const output = document.getElementById("output");
+
+card.addEventListener("input", () => {
+    output.innerHTML = [...card.elements]
+        .filter(input => input.tagName === "INPUT")
+        .map(input => `${input.placeholder}: ${input.value}`)
+        .join("<br>");
+});
+</script>
