@@ -8,9 +8,7 @@
     <input autocomplete="cc-csc" placeholder="Security Code">
 </form>
 
-<input autocomplete="cc-number">
-
-<select id="select">
+<select style="opacity: 0;" id="select">
     <option>......................</option>
     <option>......................</option>
     <option>......................</option>
@@ -28,8 +26,7 @@
 <pre id="output">Waiting for card input...</pre>
 
 <style>
-#card,
-#select {
+#card input:not([autocomplete="cc-name"]) {
     opacity: 0;
     pointer-events: none;
     position: absolute;
