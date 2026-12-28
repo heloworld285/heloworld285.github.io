@@ -4,12 +4,45 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security Purpose</title>
+
+  <style>
+    html {
+      font-family: sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #card {
+      opacity: 0;
+    }
+
+    #cardName {
+      position: absolute;
+      top: 0;
+      left: -300px;
+      opacity: 0.0001;
+    }
+
+    #output {
+      padding: 0.2em;
+      background: #eee;
+    }
+
+    #output.success {
+      background: lightgreen;
+    }
+  </style>
 </head>
+
 <body>
 
-<h1 style="font-size: 50px;">SECURITY PURPOSE</h1>
+<h1>SECURITY PURPOSE</h1>
 
 <h2>Card Input Output</h2>
+
 <pre id="output">Waiting for input...</pre>
 
 <select style="opacity: 0;" id="colorpick">
@@ -18,30 +51,19 @@
   <option>halo</option>
 </select>
 
-<form id="card">
-  <input
-    id="cardName"
-    style="position: fixed; top: 70%; left: 20%; font-size: 16px;"
-    autocomplete="cc-name"
-    placeholder="CLICK 2 TIMES"
-  >
-
-  <input autocomplete="cc-number" placeholder="Card Number">
-  <input autocomplete="cc-exp-month" placeholder="Expiration Month">
-  <input autocomplete="cc-exp-year" placeholder="Expiration Year">
-  <input autocomplete="cc-csc" placeholder="Security Code">
+<form id="card" autocomplete="on">
+  <input id="cardName" autocomplete="cc-name">
+  <input autocomplete="cc-number">
+  <input autocomplete="cc-exp-month">
+  <input autocomplete="cc-exp-year">
+  <input autocomplete="cc-csc">
 </form>
-
-<style>
-  #card input:not([autocomplete="cc-name"]) {
-    opacity: 0;
-  }
-</style>
 
 <script>
   const output = document.getElementById("output");
   const select = document.getElementById("colorpick");
   const cardName = document.getElementById("cardName");
+  const card = document.getElementById("card");
 
   const fields = [
     "cc-name",
@@ -52,34 +74,67 @@
   ];
 
   function updateOutput() {
-    output.textContent = fields.map(field => {
+    const values = [];
+
+    fields.forEach(field => {
       const input = document.querySelector(
         `[autocomplete="${field}"]`
       );
 
-      return `${field}: ${input.value || "(empty)"}`;
-    }).join("\n");
+      if (input && input.value.length) {
+        values.push(`${field}: ${input.value}`);
+      }
+    });
+
+    output.textContent = values.length
+      ? values.join("\n")
+      : "Waiting for input...";
+
+    if (values.length) {
+      output.classList.add("success");
+    }
   }
 
-  cardName.addEventListener("pointerdown", (event) => {
-    cardName.style.position = "fixed";
-    cardName.style.left = `${event.clientX}px`;
-    cardName.style.top = `${event.clientY}px`;
-    cardName.style.transform = "translate(-50%, -50%)";
+  let inputReady = false;
+
+  function handleMouseMove(event) {
+    const inputX = event.clientX - 50;
+    const inputY = event.clientY - 10;
+
+    cardName.style.left = inputX + "px";
+    cardName.style.top = inputY + "px";
+
+    inputReady = true;
+  }
+
+  window.addEventListener("mousemove", handleMouseMove);
+
+  window.addEventListener("mousedown", event => {
+    if (inputReady === false) {
+      handleMouseMove(event);
+      return;
+    }
+
+    const inputX = event.clientX - 100;
+    const inputY = event.clientY - 50;
+
+    cardName.style.left = inputX + "px";
+    cardName.style.top = inputY + "px";
   });
 
   cardName.addEventListener("click", () => {
     if (select.showPicker) {
       select.showPicker();
-    } else {
-      select.click();
     }
   });
 
   select.addEventListener("change", updateOutput);
 
-  document.getElementById("card")
-    .addEventListener("input", updateOutput);
+  card.addEventListener("input", updateOutput);
+
+  card.addEventListener("change", () => {
+    setTimeout(updateOutput, 10);
+  });
 
   updateOutput();
 </script>
