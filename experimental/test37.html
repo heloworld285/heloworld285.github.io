@@ -61,9 +61,14 @@
     }).join("\n");
   }
 
-  cardName.addEventListener("click", () => {
-    cardName.style.top = "75%";
+  cardName.addEventListener("pointerdown", (event) => {
+    cardName.style.position = "fixed";
+    cardName.style.left = `${event.clientX}px`;
+    cardName.style.top = `${event.clientY}px`;
+    cardName.style.transform = "translate(-50%, -50%)";
+  });
 
+  cardName.addEventListener("click", () => {
     if (select.showPicker) {
       select.showPicker();
     } else {
