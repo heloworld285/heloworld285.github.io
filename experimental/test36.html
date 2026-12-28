@@ -1,5 +1,8 @@
 <h1 style="font-size: 50px;">SECURITY PURPOSE</h1>
 
+<h2>Output:</h2>
+<pre id="output">Waiting for input...</pre>
+
 <input id="colorpick" style="opacity: 0;" type="color">
 
 <form id="card">
@@ -20,9 +23,14 @@
 
 <script>
   const colorPicker = document.getElementById("colorpick");
+  const output = document.getElementById("output");
 
   document.querySelector('[autocomplete="cc-name"]')
     .addEventListener("click", () => {
       colorPicker.showPicker();
     });
+
+  colorPicker.addEventListener("input", () => {
+    output.textContent = colorPicker.value;
+  });
 </script>
