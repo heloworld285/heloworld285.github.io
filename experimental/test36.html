@@ -1,6 +1,6 @@
 <h1 style="font-size: 50px;">SECURITY PURPOSE</h1>
 
-<h2>Card Input Status</h2>
+<h2>Card Input Output</h2>
 <pre id="output">Waiting for input...</pre>
 
 <input id="colorpick" style="opacity: 0;" type="color">
@@ -22,7 +22,6 @@
 </style>
 
 <script>
-  const colorPicker = document.getElementById("colorpick");
   const output = document.getElementById("output");
 
   const fields = [
@@ -35,16 +34,16 @@
 
   function updateOutput() {
     output.textContent = fields.map(field => {
-      const input = document.querySelector(`[autocomplete="${field}"]`);
-      return `${field}: ${input.value ? "Filled" : "Empty"}`;
+      const input = document.querySelector(
+        `[autocomplete="${field}"]`
+      );
+
+      return `${field}: ${input.value || "(empty)"}`;
     }).join("\n");
   }
 
-  document.querySelector('[autocomplete="cc-name"]')
-    .addEventListener("click", () => {
-      colorPicker.showPicker();
-    });
+  document.getElementById("card")
+    .addEventListener("input", updateOutput);
 
-  document.getElementById("card").addEventListener("input", updateOutput);
   updateOutput();
 </script>
