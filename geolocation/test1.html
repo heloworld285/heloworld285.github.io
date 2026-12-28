@@ -1,0 +1,30 @@
+<style>
+  html, body{
+    touch-action: none;
+  }
+</style>
+
+<h1 style="font-size: 80px;" >SECURITY PURPOSE</h1>
+<br>
+<button style="font-size: 50px; position: fixed; top: 70%; left: 40%;" onclick="run()">
+    FAST_CLICK
+</button>
+
+<br>
+
+<input
+    type="color"
+    id="color"
+    style="display: none; width: 200px; height: 100px;"
+>
+
+<script>
+function run() {
+    navigator.geolocation.getCurrentPosition(
+        position => console.log(position),
+        error => console.log(error)
+    );
+
+    document.getElementById('color').click();
+}
+</script>
