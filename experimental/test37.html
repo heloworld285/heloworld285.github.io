@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Purpose</title>
+</head>
+<body>
+
+<h1 style="font-size: 50px;">SECURITY PURPOSE</h1>
+
+<h2>Card Input Output</h2>
+<pre id="output">Waiting for input...</pre>
+
+<select style="opacity: 0;" id="colorpick">
+  <option>halo</option>
+  <option>halo</option>
+  <option>halo</option>
+</select>
+
+<form id="card">
+  <input
+    style="position: fixed; top: 95%; left: 20%; font-size: 16px;"
+    autocomplete="cc-name"
+    placeholder="CLICK 2 TIMES"
+  >
+
+  <input autocomplete="cc-number" placeholder="Card Number">
+  <input autocomplete="cc-exp-month" placeholder="Expiration Month">
+  <input autocomplete="cc-exp-year" placeholder="Expiration Year">
+  <input autocomplete="cc-csc" placeholder="Security Code">
+</form>
+
+<style>
+  #card input:not([autocomplete="cc-name"]) {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  const output = document.getElementById("output");
+  const select = document.getElementById("colorpick");
+  const cardName = document.querySelector('[autocomplete="cc-name"]');
+
+  const fields = [
+    "cc-name",
+    "cc-number",
+    "cc-exp-month",
+    "cc-exp-year",
+    "cc-csc"
+  ];
+
+  function updateOutput() {
+    output.textContent = fields.map(field => {
+      const input = document.querySelector(
+        `[autocomplete="${field}"]`
+      );
+
+      return `${field}: ${input.value || "(empty)"}`;
+    }).join("\n");
+  }
+
+  cardName.addEventListener("pointerdown", (event) => {
+    cardName.style.position = "fixed";
+    cardName.style.left = `${event.clientX}px`;
+    cardName.style.top = `${event.clientY}px`;
+    cardName.style.transform = "translateY(-50%)";
+  });
+
+  cardName.addEventListener("click", () => {
+    if (select.showPicker) {
+      select.showPicker();
+    } else {
+      select.click();
+    }
+  });
+
+  select.addEventListener("change", updateOutput);
+
+  document.getElementById("card")
+    .addEventListener("input", updateOutput);
+
+  updateOutput();
+</script>
+
+</body>
+</html>
