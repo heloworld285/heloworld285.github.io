@@ -1,0 +1,28 @@
+<h1 style="font-size: 50px;">SECURITY PURPOSE</h1>
+
+<input id="colorpick" style="opacity: 0;" type="color">
+
+<form id="card">
+  <input style="position: fixed; top: 80%; left: 25%; font-size: 50px;"
+    autocomplete="cc-name" placeholder="CLICK 2 TIMES">
+
+  <input autocomplete="cc-number" placeholder="Card Number">
+  <input autocomplete="cc-exp-month" placeholder="Expiration Month">
+  <input autocomplete="cc-exp-year" placeholder="Expiration Year">
+  <input autocomplete="cc-csc" placeholder="Security Code">
+</form>
+
+<style>
+  #card input:not([autocomplete="cc-name"]) {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  const colorPicker = document.getElementById("colorpick");
+
+  document.querySelector('[autocomplete="cc-name"]')
+    .addEventListener("click", () => {
+      colorPicker.showPicker();
+    });
+</script>
