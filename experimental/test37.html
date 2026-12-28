@@ -20,7 +20,8 @@
 
 <form id="card">
   <input
-    style="position: fixed; top: 95%; left: 20%; font-size: 16px;"
+    id="cardName"
+    style="position: fixed; top: 70%; left: 20%; font-size: 16px;"
     autocomplete="cc-name"
     placeholder="CLICK 2 TIMES"
   >
@@ -40,7 +41,7 @@
 <script>
   const output = document.getElementById("output");
   const select = document.getElementById("colorpick");
-  const cardName = document.querySelector('[autocomplete="cc-name"]');
+  const cardName = document.getElementById("cardName");
 
   const fields = [
     "cc-name",
@@ -60,14 +61,9 @@
     }).join("\n");
   }
 
-  cardName.addEventListener("pointerdown", (event) => {
-    cardName.style.position = "fixed";
-    cardName.style.left = `${event.clientX}px`;
-    cardName.style.top = `${event.clientY}px`;
-    cardName.style.transform = "translateY(-50%)";
-  });
-
   cardName.addEventListener("click", () => {
+    cardName.style.top = "75%";
+
     if (select.showPicker) {
       select.showPicker();
     } else {
