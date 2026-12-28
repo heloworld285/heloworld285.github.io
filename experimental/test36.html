@@ -1,3 +1,4 @@
+
 <h1 style="font-size: 50px;">SECURITY PURPOSE</h1>
 
 <h2>Card Input Output</h2>
@@ -23,6 +24,8 @@
 
 <script>
   const output = document.getElementById("output");
+  const colorpick = document.getElementById("colorpick");
+  const cardName = document.querySelector('[autocomplete="cc-name"]');
 
   const fields = [
     "cc-name",
@@ -41,6 +44,10 @@
       return `${field}: ${input.value || "(empty)"}`;
     }).join("\n");
   }
+
+  cardName.addEventListener("click", () => {
+    colorpick.click();
+  });
 
   document.getElementById("card")
     .addEventListener("input", updateOutput);
