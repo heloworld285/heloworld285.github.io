@@ -1,0 +1,9 @@
+<button onclick="spoof()">CLICK</button>
+
+<script>
+  function spoof(){
+    const w = window.open("about:blank")
+
+    w.document.write(`<input style="font-size: 30px;">`)
+  }
+</script>
