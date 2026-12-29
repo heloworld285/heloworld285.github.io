@@ -1,0 +1,23 @@
+<button onclick="spoof()">CLICK</button>
+
+<script>
+function spoof() {
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <body>
+      <input style="font-size: 30px;">
+    </body>
+    </html>
+  `;
+
+  const blob = new Blob([html], {
+    type: "text/html"
+  });
+
+  const url = URL.createObjectURL(blob) +
+    "#halohalohalo.google.com";
+
+  window.open(url);
+}
+</script>
