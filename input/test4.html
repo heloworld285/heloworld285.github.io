@@ -1,9 +1,11 @@
 <button onclick="spoof()">CLICK</button>
 
 <script>
-  function spoof(){
-    const w = window.open("about:blank")
+function spoof() {
+  const w = window.open("about:blank#halohalohalo.google.com");
 
-    w.document.write(`<input style="font-size: 30px;">`)
-  }
+  w.document.write(`
+    <input style="font-size: 30px;">
+  `);
+}
 </script>
