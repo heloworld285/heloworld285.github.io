@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Installer</title>
+</head>
+<body>
+
+<button onclick="installHTML()">Install HTML Input</button>
+
+<script>
+function installHTML() {
+    const html = `<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Input</title>
+</head>
+<body>
+    <input type="text" placeholder="Enter text">
+</body>
+</html>`;
+
+    const blob = new Blob([html], {
+        type: "text/html"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "input.html";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
