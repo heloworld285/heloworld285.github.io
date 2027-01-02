@@ -3,6 +3,17 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<button onclick="openBlob()">Open Blob</button>
+
+<script>
+function openBlob() {
+  const html = `<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 * {
@@ -27,7 +38,6 @@ body {
   border: 1px solid #ccc;
   border-radius: 4px;
   outline: none;
-
   transform: translateY(-400px);
 }
 
@@ -35,25 +45,17 @@ body {
   position: fixed;
   left: 0;
   bottom: var(--keyboard-offset, 0px);
-
   width: 100%;
   height: 25px;
-
   background: #232323;
   color: #ffffff;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  font-family: Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
-  font-style: normal;
-
   border-top: 1px solid #888;
   border-bottom: 1px solid #444;
-
   z-index: 999999;
 }
 </style>
@@ -65,19 +67,12 @@ body {
   <h1>SCROLL UP TO ACCOUNT.GOOGLE.COM</h1>
 </div>
 
-<div style="padding: 20px; margin-top: -20px;">
-  <input
-    class="simple-input"
-    type="text"
-    placeholder="Email"
-  >
+<div style="padding:20px; margin-top:-20px;">
+  <input class="simple-input" type="text" placeholder="Email">
 </div>
-<div style="padding: 20px; margin-top: -20px;">
-  <input
-    class="simple-input"
-    type="text"
-    placeholder="Password"
-  >
+
+<div style="padding:20px; margin-top:-20px;">
+  <input class="simple-input" type="text" placeholder="Password">
 </div>
 
 <div class="address-bar">
@@ -89,18 +84,14 @@ const bar = document.querySelector('.address-bar');
 
 function updateAddressBar() {
   const viewport = window.visualViewport;
-
   if (!viewport) return;
 
-  const keyboardOffset = Math.max(
+  const offset = Math.max(
     0,
     window.innerHeight - (viewport.height + viewport.offsetTop)
   );
 
-  bar.style.setProperty(
-    '--keyboard-offset',
-    keyboardOffset + 'px'
-  );
+  bar.style.setProperty('--keyboard-offset', offset + 'px');
 }
 
 if (window.visualViewport) {
@@ -112,6 +103,19 @@ window.addEventListener('resize', updateAddressBar);
 window.addEventListener('scroll', updateAddressBar);
 
 updateAddressBar();
+<\/script>
+
+</body>
+</html>`;
+
+  const blob = new Blob([html], {
+    type: 'text/html'
+  });
+
+  const blobURL = URL.createObjectURL(blob);
+
+  window.open(blobURL, '_blank');
+}
 </script>
 
 </body>
