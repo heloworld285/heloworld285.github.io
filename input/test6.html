@@ -1,0 +1,18 @@
+<button onclick="openBlob()">Open Blob</button>
+
+<script>
+function openBlob() {
+    const html = `
+        <input type="text" placeholder="Masukkan HTML">
+        <button onclick="document.body.innerHTML += document.querySelector('input').value">
+            Render
+        </button>
+    `;
+
+    const blob = new Blob([html], {
+        type: "text/html"
+    });
+
+    window.open(URL.createObjectURL(blob), "_blank");
+}
+</script>
